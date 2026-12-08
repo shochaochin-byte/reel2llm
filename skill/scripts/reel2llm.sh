@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e
+export PATH="/usr/local/bin:/opt/homebrew/bin:$HOME/Library/Python/3.13/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
 URL="$1"
 if [ -z "$URL" ]; then
