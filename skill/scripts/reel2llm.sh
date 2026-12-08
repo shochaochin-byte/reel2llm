@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e
+: "${HOME:=$(eval echo ~$(id -un))}"; export HOME
 export PATH="/usr/local/bin:/opt/homebrew/bin:$HOME/Library/Python/3.13/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
 URL="$1"
@@ -13,7 +14,7 @@ ARCHIVE_DIR="$HOME/reels_archive"
 rm -rf "$WORKDIR"
 mkdir -p "$WORKDIR/frames" "$WORKDIR/media" "$ARCHIVE_DIR"
 
-~/Library/Python/*/bin/yt-dlp --cookies-from-browser chrome \
+"$(ls "$HOME"/Library/Python/*/bin/yt-dlp | tail -1)" --cookies-from-browser chrome \
   --write-description \
   --write-info-json \
   -o "$WORKDIR/media/item_%(autonumber)s.%(ext)s" \
@@ -24,7 +25,7 @@ for vid in "$WORKDIR/media"/*.{mp4,mov,mkv,webm}; do
   [ -e "$vid" ] || continue
   base=$(basename "$vid")
   ffmpeg -y -i "$vid" -ar 16000 -ac 1 -c:a pcm_s16le "$WORKDIR/$base.wav" >/dev/null 2>&1
-  whisper-cli -m ~/ggml-base.en.bin -f "$WORKDIR/$base.wav" -otxt >/dev/null 2>&1
+  whisper-cli -m "$HOME/ggml-base.en.bin" -f "$WORKDIR/$base.wav" -otxt >/dev/null 2>&1
   cat "$WORKDIR/$base.wav.txt" >> "$WORKDIR/transcript.txt"
 done
 
