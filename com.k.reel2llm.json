@@ -1,0 +1,9 @@
+{
+  "name": "com.k.reel2llm",
+  "description": "Reel2LLM",
+  "path": "/Users/k/reel2llm_chrome_ext/native_host.py",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://pkfnaecjpdomlianpdjcofpihhgoajio/"
+  ]
+}

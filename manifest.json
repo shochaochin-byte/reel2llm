@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Reel2LLM Extractor",
+  "version": "1.0",
+  "description": "Extract Instagram Reels to Markdown locally at zero cost.",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extract Reel"
+  }
+}
